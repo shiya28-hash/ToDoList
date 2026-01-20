@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart Taskboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="icon" href="https://fav.farm/✅" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background gradient + blobs -->
+  <div class="bg-gradient"></div>
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+
+  <!-- Profiles Page -->
+  <main class="page active" id="profilesPage">
+    <header class="profiles-header">
+      <div class="logo-mark"><span class="logo-dot"></span></div>
+      <div class="header-text">
+        <h1 class="app-title">Smart Taskboard</h1>
+        <p class="app-subtitle">Who is planning today?</p>
+      </div>
+    </header>
+
+    <section class="profiles-grid glass-shell">
+      <div class="profiles-title-row">
+        <h2>Choose your profile</h2>
+        <p class="muted">Create up to four profiles for different users.</p>
+      </div>
+
+      <div class="profiles-list" id="profilesList">
+        <button class="profile-card profile-add" id="addProfileBtn" type="button">
+          <div class="profile-avatar plus-avatar"><span>+</span></div>
+          <p class="profile-name">Add profile</p>
+        </button>
+      </div>
+
+      <p class="profiles-hint muted">
+        Tap the plus icon to create a profile, then choose one to open your taskboard.
+      </p>
+    </section>
+  </main>
+
+  <!-- Taskboard Page -->
+  <main class="page" id="homePage">
+    <header class="page-header">
+      <button id="backBtn" class="back-btn" aria-label="Back to profiles">←</button>
+      <div class="logo-mark"><span class="logo-dot"></span></div>
+      <div class="header-text">
+        <h1 class="app-title">Smart Taskboard</h1>
+        <p class="app-subtitle"><span id="activeUserLabel">Welcome</span>, plan your day.</p>
+      </div>
+    </header>
+
+    <section class="content-layout glass-shell">
+      <div class="hero-side">
+        <div class="hero-visual">
+          <div class="hero-gradient"></div>
+          <div class="hero-orbit orbit-1"></div>
+          <div class="hero-orbit orbit-2"></div>
+          <div class="hero-orbit orbit-3"></div>
+          <div class="hero-center"><span class="hero-check">✔</span></div>
+        </div>
+        <p class="hero-caption">
+          Organize your day with clarity and focus. Everything you need in one elegant board.
+        </p>
+      </div>
+
+      <div class="app-panel glass-card">
+        <div class="app-panel-header">
+          <h2 id="dashboardTitle">Today’s Tasks</h2>
+          <p class="muted">Add, complete, and manage your daily tasks.</p>
+        </div>
+
+        <div class="input-row">
+          <input type="text" id="taskInput" placeholder="Type a task and press Add..." autocomplete="off"/>
+          <button id="addTaskBtn" class="btn-primary" type="button">Add</button>
+        </div>
+        <p class="input-hint muted">Tip: use short, clear task names.</p>
+
+        <ul id="taskList" class="task-list"></ul>
+
+        <div id="emptyState" class="empty-state">
+          <h3>No tasks yet</h3>
+          <p>Add your first task to get started.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Add Button -->
+  <button class="fab" id="fabBtn" aria-label="Quick add task" type="button">+</button>
+
+  <!-- Modal -->
+  <div class="modal" id="quickAddModal">
+    <div class="modal-content glass-card">
+      <h3>Quick add</h3>
+      <p class="muted">Add a task instantly.</p>
+      <input type="text" id="quickTaskInput" placeholder="New task..." autocomplete="off"/>
+      <div class="modal-actions">
+        <button id="quickAddBtn" class="btn-primary" type="button">Add Task</button>
+        <button id="closeModalBtn" class="btn-secondary" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <p class="footer-text">© 2026 · Shiyabrinta Bhowmik · All rights reserved</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
